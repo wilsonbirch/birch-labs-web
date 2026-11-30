@@ -2,7 +2,7 @@ import type { Seo, SocialLinks } from "@/lib/types";
 
 const tagline = "Own your software.";
 /** The one-line pitch: the home hero subtitle, reused wherever one line fits. */
-const pitch = "AI has made it possible to build any tool you need. I get yours across the line and keep it running.";
+const pitch = "You built it with AI and people are using it. I turn it into real software and keep it running.";
 
 export const site = {
   businessName: "Birch Labs",
@@ -21,7 +21,9 @@ export const site = {
     "Native iOS and Android apps",
     "Web apps and SaaS",
     "Shopify apps",
-    "AI and LLM features",
+    "Taking AI-built apps to production",
+    "Sign-in and accounts across organizations",
+    "Hosting, deploys and CI/CD",
     "Data pipelines and scrapers",
     "Memberships and payments on Stripe",
   ],

@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
       },
       // /services was folded into /own-your-software.
       { source: "/services", destination: "/own-your-software", permanent: true },
+      // The AI-assistant offer was dropped; printed QR codes still point here.
+      { source: "/ai-assistant", destination: "/own-your-software", permanent: true },
     ];
   },
 };

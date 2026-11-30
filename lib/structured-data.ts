@@ -1,9 +1,8 @@
 import { about } from "@/content/about";
-import { aiAssistant } from "@/content/ai-assistant";
 import { ownYourSoftware } from "@/content/own-your-software";
 import { site } from "@/content/site";
 import { absoluteUrl } from "@/lib/site-url";
-import type { ProjectCard, Seo } from "@/lib/types";
+import type { ProjectCard } from "@/lib/types";
 
 /**
  * schema.org JSON-LD built from content/, so search engines and LLM tools read
@@ -105,26 +104,18 @@ export function projectsGraph(projects: ProjectCard[]) {
   };
 }
 
-/** A service page as one Service node. No prices, on purpose. */
-function serviceGraph(path: string, seo: Seo, serviceType: string) {
-  const url = absoluteUrl(path);
+/** The /own-your-software service as one Service node. No prices, on purpose. */
+export function ownYourSoftwareGraph() {
+  const url = absoluteUrl("/own-your-software");
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${url}#service`,
-    name: seo.title,
-    serviceType,
-    description: seo.description,
+    name: ownYourSoftware.seo.title,
+    serviceType: "Taking apps to production and keeping them running",
+    description: ownYourSoftware.seo.description,
     url,
     provider: { "@id": ids.business },
     areaServed,
   };
-}
-
-export function ownYourSoftwareGraph() {
-  return serviceGraph("/own-your-software", ownYourSoftware.seo, "Custom software development and maintenance");
-}
-
-export function aiAssistantGraph() {
-  return serviceGraph("/ai-assistant", aiAssistant.seo, "AI assistant setup and support for small businesses");
 }

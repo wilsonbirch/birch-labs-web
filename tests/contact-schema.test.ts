@@ -20,7 +20,7 @@ describe("contactSchema", () => {
 
   it("defaults the topic to the first one and rejects unknown topics", () => {
     expect(contactSchema.parse(valid).topic).toBe(contact.topics[0].value);
-    expect(contactSchema.parse({ ...valid, topic: "own-your-software" }).topic).toBe("own-your-software");
+    expect(contactSchema.parse({ ...valid, topic: "project" }).topic).toBe("project");
     expect(contactSchema.safeParse({ ...valid, topic: "free-money" }).success).toBe(false);
   });
 });

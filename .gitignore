@@ -22,7 +22,6 @@
 
 # misc
 .DS_Store
-# rendered leave-behinds from print/
 *.pdf
 *.pem
 
