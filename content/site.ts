@@ -1,7 +1,7 @@
 import type { Seo, SocialLinks } from "@/lib/types";
 
 const tagline = "Own your software.";
-/** The one-line pitch: the home hero subtitle, reused wherever one line fits. */
+/** The one-line pitch: not shown on the page; used in the meta descriptions and llms.txt. */
 const pitch = "You built it with AI and people are using it. I turn it into real software and keep it running.";
 
 export const site = {
