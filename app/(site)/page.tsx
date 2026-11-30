@@ -34,7 +34,6 @@ export default function HomePage() {
       back={
         <Hero
           eyebrow={home.heroEyebrow}
-          subtitle={home.heroSubtitle}
           logoAlt={home.heroLogoAlt}
           primaryButtonText={home.heroPrimaryButtonText}
           primaryHref={home.heroPrimaryHref}

@@ -3,37 +3,20 @@
 import { useState } from "react";
 
 import { Field, INPUT_CLASS } from "@/components/ui/Field";
-import { contact } from "@/content/contact";
-import {
-  contactSchema,
-  DEFAULT_TOPIC,
-  isContactTopic,
-  MESSAGE_MAX,
-  MESSAGE_MIN,
-  type ContactInput,
-  type ContactResult,
-  type ContactTopic,
-} from "@/lib/contact-schema";
+import { contactSchema, MESSAGE_MAX, MESSAGE_MIN, type ContactInput, type ContactResult } from "@/lib/contact-schema";
 
 type FieldErrors = Partial<Record<keyof ContactInput, string>>;
 
-function initialValues(topic: ContactTopic = DEFAULT_TOPIC): ContactInput {
-  return { name: "", email: "", message: "", topic, website: "" };
-}
+const initialValues: ContactInput = { name: "", email: "", message: "", website: "" };
 
 export function ContactForm({
   successMessage,
-  initialTopic,
-  showTopic = true,
   messageRows = 6,
 }: {
   successMessage?: string | null;
-  initialTopic?: ContactTopic;
-  /** Off on the home page's compact face, which must fit one short-phone screen; it sends the default topic. */
-  showTopic?: boolean;
   messageRows?: number;
 } = {}) {
-  const [values, setValues] = useState<ContactInput>(() => initialValues(initialTopic));
+  const [values, setValues] = useState<ContactInput>(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [formError, setFormError] = useState<string | null>(null);
@@ -74,7 +57,7 @@ export function ContactForm({
         setStatus("error");
         return;
       }
-      setValues(initialValues(initialTopic));
+      setValues(initialValues);
       setStatus("success");
     } catch {
       setFormError("Network error — please try again.");
@@ -118,26 +101,6 @@ export function ContactForm({
           />
         )}
       </Field>
-      {showTopic && (
-        <Field label={contact.topicLabel} error={errors.topic}>
-          {(control) => (
-            <select
-              {...control}
-              value={values.topic}
-              onChange={(e) => {
-                if (isContactTopic(e.target.value)) update("topic", e.target.value);
-              }}
-              className={INPUT_CLASS}
-            >
-              {contact.topics.map((t) => (
-                <option key={t.value} value={t.value}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          )}
-        </Field>
-      )}
       <Field label="Message" error={errors.message}>
         {(control) => (
           <>

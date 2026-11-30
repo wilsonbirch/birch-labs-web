@@ -7,7 +7,6 @@ export const home = {
     description: `${site.tagline} ${site.pitch} Based in Ottawa.`,
   } satisfies Seo,
   heroEyebrow: "> Own your software",
-  heroSubtitle: site.pitch,
   heroLogoAlt: "Birch Labs",
   heroPrimaryButtonText: "Own your software →",
   heroPrimaryHref: "/own-your-software",

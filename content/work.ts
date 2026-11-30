@@ -4,7 +4,7 @@ export const work = {
   seo: {
     title: "Previous Work",
     description:
-      "Selected projects from Birch Labs: AI-powered Shopify apps, custom SaaS, marketing sites, and production code shipped end-to-end by one Ottawa developer",
+      "Selected projects from Birch Labs: apps taken to production, Shopify apps and member platforms, shipped and run by one Ottawa developer.",
   } satisfies Seo,
   heroEyebrow: "// work",
   heroTitle: "Things I've shipped.",

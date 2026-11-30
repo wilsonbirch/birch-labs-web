@@ -8,7 +8,7 @@ import { pages } from "@/lib/pages";
 import { siteGraph } from "@/lib/structured-data";
 
 // Pages that must never drop out of the registry by accident.
-const CORE_PATHS = ["/", "/work", "/own-your-software", "/ai-assistant", "/about", "/contact"];
+const CORE_PATHS = ["/", "/work", "/own-your-software", "/about", "/contact"];
 const paths = pages.map((p) => p.path);
 
 describe("page registry", () => {
@@ -25,10 +25,10 @@ describe("page registry", () => {
     }
   });
 
-  it("no longer has /services, which redirects to /own-your-software", async () => {
-    expect(paths).not.toContain("/services");
+  it.each(["/services", "/ai-assistant"])("no longer has %s, which redirects to /own-your-software", async (source) => {
+    expect(paths).not.toContain(source);
     expect(await nextConfig.redirects?.()).toContainEqual({
-      source: "/services",
+      source,
       destination: "/own-your-software",
       permanent: true,
     });
@@ -55,6 +55,10 @@ describe("llms.txt", () => {
     for (const page of pages) {
       expect(txt).toContain(`- [${page.name}](https://birchlabs.ca${page.path}): ${page.description}`);
     }
+  });
+
+  it("describes the inquiry form without topics", () => {
+    expect(llmsTxt()).toContain("- [Project inquiry form](https://birchlabs.ca/contact): name, email, and a short description\n");
   });
 });
 

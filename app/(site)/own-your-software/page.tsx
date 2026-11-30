@@ -10,7 +10,7 @@ import { ownYourSoftwareGraph } from "@/lib/structured-data";
 
 export const metadata = seoMetadata(page.seo, "/own-your-software");
 
-const CONTACT_HREF = "/contact?topic=own-your-software";
+const CONTACT_HREF = "/contact";
 
 const EYEBROW = "font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--color-ink-muted)]";
 const H2 = "font-display mt-4 text-4xl leading-[1.05] sm:text-5xl";

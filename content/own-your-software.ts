@@ -2,27 +2,27 @@ import type { Seo } from "@/lib/types";
 
 export const ownYourSoftware = {
   seo: {
-    title: "Replace SaaS You Barely Use with Software You Own",
+    title: "Turn the App You Built with AI into Production Software",
     description:
-      "Paying for a platform you use 10% of? Bring me the tool you'd rather own. I build it, get it to production, and keep it running.",
+      "You built it with AI tools and people use it. Now logins, hosting and bugs are slowing you down. I make it production-ready and keep it running, and the code stays yours.",
   } satisfies Seo,
   heroEyebrow: "// own your software",
-  heroTitle: "Own the software you actually use.",
+  heroTitle: "You built it. I'll make it hold up.",
   heroSubtitle:
-    "You know which tools you'd rather own than rent. I build them, get them across the line, and keep them running.",
+    "Your app works and people use it. Then come the logins, the hosting, the bug at 11pm. I make it production-ready and keep it running. The code stays yours.",
   heroPrimaryButtonText: "Talk it through →",
 
   problemEyebrow: "// the problem",
-  problemHeading: "Paying for 100%. Using 10%.",
+  problemHeading: "It works. Until more people use it.",
   /** One string per paragraph. */
   problemBody: [
-    "Most people and teams pay for whole platforms and use a sliver of them. Swapping in a cheaper vendor that covers the same sliver still leaves you renting software you don't control.",
-    "AI has made it possible to build the part you use and own it. Where people stall is the last stretch: sign-in, payments, security, hosting, moving the data over, and what happens when it breaks months later. I get it across the line and keep it running.",
+    "AI tools got you from an idea to something people actually use. That's the hard part, and you did it.",
+    "Where projects stall is the last stretch: sign-in across groups, payments, security, hosting, deploys, and what happens when it breaks months later. I get it across the line and keep it running. You keep the code.",
   ],
 
   ctaEyebrow: "// let's talk",
-  ctaHeading: "Paying for more than you use?",
+  ctaHeading: "Built something people use?",
   ctaBody:
-    "Tell me which subscription bothers you most, or what you've started building. I'll reply within 48 hours with honest thoughts on what to do next.",
+    "Tell me what you built, who's using it and what's breaking. I'll reply within 48 hours with honest thoughts on what to do next.",
   ctaButtonText: "Talk it through →",
 };
