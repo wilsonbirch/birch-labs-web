@@ -1,14 +1,12 @@
 import { cn } from "@/lib/cn";
 
-type Tone = "default" | "accent" | "outline";
+type Tone = "default" | "accent";
 
 const toneStyles: Record<Tone, string> = {
   default:
     "bg-[color:var(--color-surface)] text-[color:var(--color-ink-muted)] border border-[color:var(--color-rule)]",
   accent:
     "bg-[color:var(--color-accent)] text-[color:var(--color-accent-ink)] border border-[color:var(--color-accent)]",
-  outline:
-    "bg-transparent text-[color:var(--color-ink)] border border-[color:var(--color-rule)]",
 };
 
 export function Chip({

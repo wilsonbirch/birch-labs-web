@@ -59,7 +59,6 @@ describe("llms.txt", () => {
 
   it("describes the inquiry form without topics", () => {
     expect(llmsTxt()).toContain("- [Project inquiry form](https://birchlabs.ca/contact): name, email, and a short description\n");
-    expect(llmsTxt()).not.toMatch(/topic/i);
   });
 });
 

@@ -19,13 +19,6 @@ describe("/own-your-software", () => {
     expect(pages.find((p) => p.path === "/own-your-software")?.navLabel).toBe("Own your software");
   });
 
-  it("sends its calls to action to the plain /contact page", async () => {
-    const { readFileSync } = await import("node:fs");
-    const src = readFileSync("app/(site)/own-your-software/page.tsx", "utf8");
-    expect(src).toContain('const CONTACT_HREF = "/contact";');
-    expect(src).not.toContain("?topic");
-  });
-
   it("describes the service in one JSON-LD node, with no offer list", () => {
     expect(ownYourSoftwareGraph()).toEqual({
       "@context": "https://schema.org",

@@ -63,7 +63,6 @@ export function Hero({
           aria-hidden
         />
 
-
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={reduce ? undefined : { opacity: 1, y: 0 }}
