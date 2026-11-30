@@ -56,6 +56,11 @@ describe("llms.txt", () => {
       expect(txt).toContain(`- [${page.name}](https://birchlabs.ca${page.path}): ${page.description}`);
     }
   });
+
+  it("describes the inquiry form without topics", () => {
+    expect(llmsTxt()).toContain("- [Project inquiry form](https://birchlabs.ca/contact): name, email, and a short description\n");
+    expect(llmsTxt()).not.toMatch(/topic/i);
+  });
 });
 
 describe("structured data", () => {

@@ -9,11 +9,4 @@ export const contact = {
   /** Shown under the tagline on /contact and the home page's form. */
   intro: "Have a project and don't know what's next? Builder to builder, let's chat!",
   successMessage: "Got it, thanks! I'll be in touch soon.",
-  topicLabel: "What are you after?",
-  /** The first topic is the default. `?topic=<value>` on /contact preselects one. */
-  topics: [
-    { value: "own-your-software", label: "Get my app production-ready" },
-    { value: "project", label: "A new software project" },
-    { value: "other", label: "Something else" },
-  ],
 } as const;

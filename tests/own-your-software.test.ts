@@ -7,7 +7,6 @@ import { ownYourSoftware } from "@/content/own-your-software";
 import { site } from "@/content/site";
 import { allProjects } from "@/content/projects";
 import { work } from "@/content/work";
-import { isContactTopic } from "@/lib/contact-schema";
 import { llmsFullTxt, llmsTxt } from "@/lib/llms";
 import { pages } from "@/lib/pages";
 import { ownYourSoftwareGraph, projectsGraph, siteGraph } from "@/lib/structured-data";
@@ -20,12 +19,11 @@ describe("/own-your-software", () => {
     expect(pages.find((p) => p.path === "/own-your-software")?.navLabel).toBe("Own your software");
   });
 
-  it("sends its calls to action to a contact topic that exists", () => {
-    expect(isContactTopic("own-your-software")).toBe(true);
-  });
-
-  it("is the default contact topic, which the home page's compact form sends", () => {
-    expect(contact.topics[0].value).toBe("own-your-software");
+  it("sends its calls to action to the plain /contact page", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync("app/(site)/own-your-software/page.tsx", "utf8");
+    expect(src).toContain('const CONTACT_HREF = "/contact";');
+    expect(src).not.toContain("?topic");
   });
 
   it("describes the service in one JSON-LD node, with no offer list", () => {
@@ -66,7 +64,6 @@ describe("site copy", () => {
   });
 
   it("no longer offers the AI assistant anywhere", () => {
-    expect(isContactTopic("ai-assistant")).toBe(false);
     const text = JSON.stringify([...copy, allProjects, siteGraph()]) + llmsTxt() + llmsFullTxt();
     expect(text).not.toMatch(/ai[- ]assistant|fit score/i);
   });
