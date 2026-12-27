@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import sitemap from "@/app/sitemap";
-import nextConfig from "@/next.config";
+import nextConfig from "@/next.config.mjs";
 import { llmsTxt } from "@/lib/llms";
 import { navLinks } from "@/lib/nav";
 import { pages } from "@/lib/pages";
