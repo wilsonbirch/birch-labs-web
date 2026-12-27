@@ -1,11 +1,13 @@
-import path from "node:path";
-import type { NextConfig } from "next";
+// @ts-check
+// Plain JS on purpose: `next start` compiles a .ts config on every cold start
+// (~2.6s on Fly).
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   // Pin Turbopack's project root to this repo (a stray parent lockfile
   // otherwise causes a noisy "inferred workspace root" warning).
   turbopack: {
-    root: path.resolve(__dirname),
+    root: import.meta.dirname,
   },
   // birchlabs.ca is canonical (NEXT_PUBLIC_SITE_URL); www points at the same
   // Fly app, so send it to the apex instead of serving a duplicate site.
