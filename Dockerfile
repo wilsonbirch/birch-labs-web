@@ -24,7 +24,7 @@ RUN npm ci --include=dev
 
 COPY . .
 
-RUN npx next build --experimental-build-mode compile
+RUN npx next build
 
 RUN npm prune --omit=dev
 
@@ -33,7 +33,6 @@ FROM base
 
 COPY --from=build /app /app
 
-ENTRYPOINT [ "/app/docker-entrypoint.js" ]
-
 EXPOSE 3000
-CMD [ "npm", "run", "start" ]
+# Not `npm run start`: npm swallows SIGINT, Fly's default stop signal.
+CMD [ "node_modules/.bin/next", "start" ]
